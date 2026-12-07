@@ -1,0 +1,67 @@
+[
+  {
+    "case": "New sales lead",
+    "payload": {
+      "message": "Hi, I am Sarah Miller from Example Studio. My email is sarah.miller@example.com. We would like a quote for a CRM integration."
+    },
+    "expect": {
+      "classification": "sales_inquiry",
+      "contact_action": "created",
+      "slack_notified": true
+    }
+  },
+  {
+    "case": "Same email / updated company",
+    "payload": {
+      "message": "I am Sarah Miller from Example Studio Plus, SARAH.MILLER@example.com. Please send a quote for workflow automation."
+    },
+    "expect": {
+      "classification": "sales_inquiry",
+      "contact_action": "updated",
+      "slack_notified": true
+    }
+  },
+  {
+    "case": "Service request",
+    "payload": {
+      "message": "I am Alex Lee, alex.lee@example.com. Our existing integration stopped working. Can you help?"
+    },
+    "expect": {
+      "classification": "service_request",
+      "contact_action": "created",
+      "slack_notified": false
+    }
+  },
+  {
+    "case": "Irrelevant",
+    "payload": {
+      "message": "Buy cheap followers today! spam@example.com"
+    },
+    "expect": {
+      "status": "ignored",
+      "contact_action": "none",
+      "slack_notified": false
+    }
+  },
+  {
+    "case": "Missing email",
+    "payload": {
+      "message": "I would like a demo of your CRM integration."
+    },
+    "expect": {
+      "status": "needs_review",
+      "contact_action": "none",
+      "slack_notified": false
+    }
+  },
+  {
+    "case": "Invalid input",
+    "payload": {
+      "message": ""
+    },
+    "expect": {
+      "http_status": 400,
+      "status": "invalid_input"
+    }
+  }
+]
