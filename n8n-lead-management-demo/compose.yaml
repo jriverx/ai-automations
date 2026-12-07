@@ -1,0 +1,16 @@
+services:
+  n8n:
+    image: ${N8N_IMAGE:-n8nio/n8n:3.4.4}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      TZ: ${TZ:-America/Guayaquil}
+      GENERIC_TIMEZONE: ${TZ:-America/Guayaquil}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.log
+.n8n/
+n8n_data/
+credentials*.json
+.DS_Store
